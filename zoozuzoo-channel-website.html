@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>ZOOZUZOO — Kids Learn and Grow</title>
+<meta name="description" content="ZOOZUZOO Kids Learn and Grow: fun, safe learning videos for children age 1 to 5. ABC, counting, colours, shapes, animals, songs, stories and adventures with Chintu, Momo, Bobo, Lili and Coco." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#dff3ff; --sky2:#fff7e0; --ink:#25304d; --muted:#5b6a8c;
+    --card:#ffffff; --line:#e3ecfa;
+    --coral:#ff6b6b; --coral-d:#e04f4f; --sun:#ffc93c; --mint:#2ec4a6;
+    --blue:#3d9be9; --purple:#8b6fe8; --pink:#ff8fb2; --green:#58b368;
+    --nav:rgba(255,255,255,.92);
+    --shadow:0 10px 28px rgba(37,48,77,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --sky:#16213d; --sky2:#1d2a4d; --ink:#f2f6ff; --muted:#b9c6e4;
+      --card:#222f52; --line:#33436e; --nav:rgba(22,33,61,.94);
+      --shadow:0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Nunito",system-ui,sans-serif; font-size:17px; line-height:1.55;
+    background:linear-gradient(180deg,var(--sky) 0,var(--sky2) 520px,var(--sky) 100%);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3,.display{font-family:"Baloo 2","Nunito",sans-serif;line-height:1.12;margin:0}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* nav */
+  nav{
+    position:sticky;top:0;z-index:20;background:var(--nav);
+    backdrop-filter:blur(8px);border-bottom:3px solid var(--sun);
+  }
+  .nav-in{display:flex;align-items:center;gap:14px;padding:10px 20px;max-width:1120px;margin:0 auto}
+  .logo{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:26px;letter-spacing:.5px;text-decoration:none;display:flex;align-items:center;gap:8px;min-height:44px}
+  .logo .z1{color:var(--coral)} .logo .z2{color:var(--blue)} .logo .z3{color:var(--mint)}
+  .nav-links{margin-left:auto;display:flex;gap:4px;align-items:center}
+  .nav-links a{text-decoration:none;font-weight:800;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+  .nav-links a:hover{background:var(--sky)}
+  @media(max-width:640px){.nav-links a:not(.sub-btn){display:none}}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:900;
+    padding:13px 24px;border-radius:999px;border:0;min-height:50px;font-size:17px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn-red{background:var(--coral);color:#fff;box-shadow:0 6px 0 var(--coral-d)}
+  .btn-red:hover{box-shadow:0 8px 0 var(--coral-d)}
+  .btn-white{background:var(--card);color:var(--ink);box-shadow:0 6px 0 rgba(37,48,77,.18);border:2px solid var(--line)}
+  .sub-btn{padding:10px 18px;min-height:44px}
+
+  /* hero */
+  .hero{padding:44px 0 8px;text-align:center}
+  .age-badge{
+    display:inline-block;background:var(--card);border:2px dashed var(--purple);color:var(--purple);
+    font-weight:900;padding:6px 16px;border-radius:999px;font-size:15px;margin-bottom:16px;
+  }
+  @media (prefers-color-scheme: dark){.age-badge{color:#c4b2ff}}
+  .hero h1{font-size:clamp(40px,8vw,72px);font-weight:800}
+  .hero h1 .c1{color:var(--coral)} .hero h1 .c2{color:var(--blue)} .hero h1 .c3{color:var(--mint)}
+  .hero .tagline{font-size:clamp(19px,3.4vw,25px);font-weight:800;margin:12px auto 6px;max-width:640px}
+  .hero .sub{color:var(--muted);font-weight:700;max-width:600px;margin:0 auto}
+  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:26px 0 8px}
+  .hero-scene{max-width:920px;margin:18px auto 0}
+  .hero-scene svg{width:100%;height:auto;display:block}
+  .bob{animation:bob 3s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+  .bob2{animation:bob 3.6s ease-in-out .5s infinite;transform-origin:center;transform-box:fill-box}
+  .bob3{animation:bob 2.8s ease-in-out 1s infinite;transform-origin:center;transform-box:fill-box}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @media (prefers-reduced-motion:reduce){.bob,.bob2,.bob3{animation:none}html{scroll-behavior:auto}}
+
+  section{padding:52px 0 8px}
+  .sec-head{text-align:center;margin-bottom:26px}
+  .sec-head h2{font-size:clamp(30px,5.5vw,44px);font-weight:800}
+  .sec-head p{color:var(--muted);font-weight:700;margin:8px auto 0;max-width:560px}
+  .dots{display:flex;gap:7px;justify-content:center;margin-top:14px}
+  .dots span{width:11px;height:11px;border-radius:50%}
+
+  /* filters */
+  .filters{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+  .chip{
+    border:2.5px solid var(--line);background:var(--card);color:var(--ink);
+    font-weight:900;padding:9px 18px;border-radius:999px;min-height:44px;font-size:15.5px;
+  }
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--sky);border-color:var(--ink)}
+  @media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{background:var(--sun);color:#25304d;border-color:var(--sun)}}
+
+  /* video cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+  .vcard{
+    background:var(--card);border-radius:24px;overflow:hidden;text-decoration:none;
+    box-shadow:var(--shadow);border:2px solid var(--line);display:flex;flex-direction:column;
+    transition:transform .16s ease;
+  }
+  .vcard:hover{transform:translateY(-4px) rotate(-.4deg)}
+  .vcard[hidden]{display:none}
+  .thumb{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+  .thumb svg{width:118px;height:118px}
+  .thumb::after{content:"";position:absolute;inset:auto -20% -55% -20%;height:70%;background:rgba(255,255,255,.28);border-radius:50%}
+  .play{
+    position:absolute;z-index:2;right:14px;bottom:14px;width:52px;height:52px;border-radius:50%;
+    background:#fff;display:grid;place-items:center;box-shadow:0 5px 14px rgba(0,0,0,.25);
+  }
+  .play svg{width:20px;height:20px;margin-left:3px}
+  .kind{
+    position:absolute;z-index:2;left:14px;top:14px;background:rgba(37,48,77,.82);color:#fff;
+    font-size:13px;font-weight:900;padding:4px 12px;border-radius:999px;letter-spacing:.3px;
+  }
+  .vbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .vbody h3{font-size:20px;font-weight:700}
+  .vbody p{margin:0;color:var(--muted);font-weight:700;font-size:15px;flex:1}
+  .vtag{align-self:flex-start;font-size:13px;font-weight:900;padding:3px 11px;border-radius:999px;color:#25304d}
+  .more-row{text-align:center;margin-top:30px}
+
+  /* categories */
+  .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+  .cat{
+    border-radius:24px;padding:24px 14px 20px;text-align:center;text-decoration:none;color:#25304d;
+    box-shadow:var(--shadow);transition:transform .16s ease;border:3px solid rgba(255,255,255,.65);
+  }
+  .cat:hover{transform:translateY(-4px) rotate(1deg)}
+  .cat .big{font-family:"Baloo 2",sans-serif;font-size:34px;font-weight:800;line-height:1;display:block;margin-bottom:8px}
+  .cat .name{font-weight:900;font-size:18px;display:block}
+  .cat .hint{font-weight:700;font-size:14px;opacity:.75;display:block;margin-top:2px}
+
+  /* characters */
+  .friends{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+  .friend{
+    background:var(--card);border:2px solid var(--line);border-radius:26px;padding:22px 16px 18px;
+    text-align:center;box-shadow:var(--shadow);color:var(--ink);width:100%;
+  }
+  .friend svg{width:104px;height:104px}
+  .friend h3{font-size:23px;margin-top:6px}
+  .friend .who{color:var(--muted);font-weight:800;font-size:15px}
+  .friend .hello{
+    margin:12px 0 0;font-weight:800;font-size:15px;background:var(--sky);
+    border-radius:16px;padding:10px 12px;min-height:64px;display:grid;place-items:center;
+  }
+  .friend.wiggle svg{animation:wiggle .55s ease}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg) scale(1.06)}60%{transform:rotate(6deg) scale(1.06)}}
+  .tap-hint{text-align:center;color:var(--muted);font-weight:800;margin-top:16px}
+
+  /* play */
+  .play-box{
+    background:var(--card);border:2px solid var(--line);border-radius:30px;box-shadow:var(--shadow);
+    padding:28px 22px;text-align:center;
+  }
+  .balloons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 4px;min-height:128px;align-items:flex-start}
+  .balloon{background:none;border:0;padding:4px;min-width:64px;min-height:64px;transition:transform .15s}
+  .balloon:hover{transform:translateY(-4px)}
+  .balloon svg{width:62px;height:104px;display:block}
+  .balloon.popped{visibility:hidden}
+  .count-line{font-family:"Baloo 2",sans-serif;font-size:30px;font-weight:800;min-height:44px}
+  .play-box p{color:var(--muted);font-weight:700;margin:4px auto 16px;max-width:480px}
+
+  /* parents */
+  .parents{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch}
+  @media(max-width:760px){.parents{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+  .panel h3{font-size:26px;margin-bottom:10px}
+  .panel p{color:var(--muted);font-weight:700;margin:0 0 12px}
+  .panel ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .panel li{display:flex;gap:12px;font-weight:800;align-items:flex-start}
+  .tick{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;margin-top:1px}
+  .rainbow-bar{height:12px;border-radius:99px;margin:6px 0 18px;
+    background:linear-gradient(90deg,var(--coral) 0 16%,var(--sun) 16% 33%,var(--green) 33% 50%,var(--blue) 50% 66%,var(--purple) 66% 83%,var(--pink) 83% 100%)}
+
+  /* footer cta */
+  .cta{
+    margin:56px 0 0;border-radius:34px;padding:44px 26px;text-align:center;color:#fff;
+    background:linear-gradient(135deg,#3d9be9,#8b6fe8 60%,#ff8fb2);box-shadow:var(--shadow);
+  }
+  .cta h2{font-size:clamp(30px,5.5vw,44px);font-weight:800}
+  .cta p{font-weight:800;opacity:.95;margin:10px auto 24px;max-width:520px}
+  footer{padding:34px 0 44px;text-align:center;color:var(--muted);font-weight:700}
+  footer .flogo{font-family:"Baloo 2",sans-serif;font-size:24px;font-weight:800;color:var(--ink)}
+  footer a{font-weight:900}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:8px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="ZOOZUZOO home"><span><span class="z1">ZOO</span><span class="z2">ZU</span><span class="z3">ZOO</span></span></a>
+    <div class="nav-links">
+      <a href="#videos">Videos</a>
+      <a href="#learn">Learn</a>
+      <a href="#friends">Friends</a>
+      <a href="#parents">For Parents</a>
+      <a class="btn btn-red sub-btn" href="https://www.youtube.com/@Zoozuzoo" target="_blank" rel="noopener">▶ Subscribe</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <span class="age-badge">★ For little learners, age 1 to 5 ★</span>
+  <h1><span class="c1">Kids</span> <span class="c2">Learn</span> <span class="c3">and Grow!</span></h1>
+  <p class="tagline">Sing, count, colour and explore with Chintu, Momo, Bobo, Lili &amp; Coco.</p>
+  <p class="sub">Happy learning videos on YouTube — ABC, numbers, colours, shapes, animals, songs, stories and gentle adventures, in simple English.</p>
+  <div class="hero-ctas">
+    <a class="btn btn-red" href="https://www.youtube.com/@Zoozuzoo" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+    <a class="btn btn-white" href="#videos">See latest videos ↓</a>
+  </div>
+
+  <div class="hero-scene" aria-hidden="true">
+    <svg viewBox="0 0 920 340" role="img" aria-label="Chintu the mouse, Momo the bunny, Bobo the elephant, Lili the lion and Coco the parrot playing on green hills under a rainbow">
+      <!-- rainbow -->
+      <path d="M170 300 A290 290 0 0 1 750 300" fill="none" stroke="#ff6b6b" stroke-width="26" opacity=".85"/>
+      <path d="M196 300 A264 264 0 0 1 724 300" fill="none" stroke="#ffc93c" stroke-width="26" opacity=".9"/>
+      <path d="M222 300 A238 238 0 0 1 698 300" fill="none" stroke="#58b368" stroke-width="26" opacity=".85"/>
+      <path d="M248 300 A212 212 0 0 1 672 300" fill="none" stroke="#3d9be9" stroke-width="26" opacity=".8"/>
+      <!-- sun -->
+      <g class="bob3">
+        <circle cx="96" cy="74" r="38" fill="#ffc93c"/>
+        <g stroke="#ffb703" stroke-width="7" stroke-linecap="round">
+          <line x1="96" y1="16" x2="96" y2="30"/><line x1="40" y1="74" x2="54" y2="74"/>
+          <line x1="138" y1="74" x2="152" y2="74"/><line x1="56" y1="34" x2="66" y2="44"/>
+          <line x1="136" y1="34" x2="126" y2="44"/>
+        </g>
+        <circle cx="84" cy="70" r="4.5" fill="#7a4a00"/><circle cx="108" cy="70" r="4.5" fill="#7a4a00"/>
+        <path d="M84 84 Q96 94 108 84" fill="none" stroke="#7a4a00" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <!-- cloud -->
+      <g fill="#ffffff" opacity=".95" class="bob2">
+        <ellipse cx="790" cy="70" rx="52" ry="26"/><ellipse cx="826" cy="56" rx="36" ry="24"/><ellipse cx="754" cy="56" rx="30" ry="20"/>
+      </g>
+      <!-- hills -->
+      <path d="M0 340 L0 292 Q230 238 470 288 Q700 332 920 282 L920 340 Z" fill="#7ed491"/>
+      <path d="M0 340 L0 318 Q300 272 560 312 Q770 342 920 316 L920 340 Z" fill="#58b368"/>
+      <!-- flowers -->
+      <g>
+        <circle cx="120" cy="316" r="7" fill="#ff8fb2"/><circle cx="120" cy="316" r="3" fill="#fff"/>
+        <circle cx="330" cy="326" r="7" fill="#ffc93c"/><circle cx="330" cy="326" r="3" fill="#fff"/>
+        <circle cx="640" cy="322" r="7" fill="#ff6b6b"/><circle cx="640" cy="322" r="3" fill="#fff"/>
+        <circle cx="830" cy="314" r="7" fill="#8b6fe8"/><circle cx="830" cy="314" r="3" fill="#fff"/>
+      </g>
+
+      <!-- Bobo elephant -->
+      <g class="bob">
+        <ellipse cx="460" cy="262" rx="58" ry="46" fill="#9db8e8"/>
+        <circle cx="416" cy="238" r="30" fill="#9db8e8"/>
+        <ellipse cx="398" cy="242" rx="17" ry="24" fill="#7f9fd9"/>
+        <path d="M392 252 Q372 272 380 296" fill="none" stroke="#9db8e8" stroke-width="17" stroke-linecap="round"/>
+        <circle cx="420" cy="232" r="5" fill="#25304d"/>
+        <circle cx="406" cy="248" r="7" fill="#ffb3c7" opacity=".8"/>
+        <rect x="428" y="292" width="20" height="26" rx="9" fill="#7f9fd9"/>
+        <rect x="478" y="292" width="20" height="26" rx="9" fill="#7f9fd9"/>
+      </g>
+      <!-- Lili lion -->
+      <g class="bob2">
+        <circle cx="622" cy="252" r="42" fill="#f2994a"/>
+        <circle cx="622" cy="252" r="30" fill="#ffd9a0"/>
+        <circle cx="611" cy="246" r="4.5" fill="#25304d"/><circle cx="633" cy="246" r="4.5" fill="#25304d"/>
+        <path d="M616 258 Q622 263 628 258" fill="none" stroke="#25304d" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="600" cy="258" r="6" fill="#ffb3c7"/><circle cx="644" cy="258" r="6" fill="#ffb3c7"/>
+        <ellipse cx="622" cy="306" rx="30" ry="18" fill="#f6b26b"/>
+      </g>
+      <!-- Momo bunny -->
+      <g class="bob3">
+        <ellipse cx="276" cy="206" rx="13" ry="40" fill="#ffffff" transform="rotate(-10 276 206)"/>
+        <ellipse cx="308" cy="206" rx="13" ry="40" fill="#ffffff" transform="rotate(10 308 206)"/>
+        <ellipse cx="276" cy="210" rx="6" ry="28" fill="#ffb3c7" transform="rotate(-10 276 210)"/>
+        <ellipse cx="308" cy="210" rx="6" ry="28" fill="#ffb3c7" transform="rotate(10 308 210)"/>
+        <circle cx="292" cy="262" r="34" fill="#ffffff"/>
+        <circle cx="280" cy="256" r="4.5" fill="#25304d"/><circle cx="304" cy="256" r="4.5" fill="#25304d"/>
+        <ellipse cx="292" cy="266" rx="5" ry="4" fill="#ff8fb2"/>
+        <circle cx="268" cy="268" r="7" fill="#ffd6e3"/><circle cx="316" cy="268" r="7" fill="#ffd6e3"/>
+        <ellipse cx="292" cy="308" rx="26" ry="16" fill="#ffffff"/>
+      </g>
+      <!-- Chintu mouse -->
+      <g class="bob2">
+        <path d="M168 312 Q128 306 122 282" fill="none" stroke="#f2a7bb" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="178" cy="262" r="17" fill="#b9c2d6"/><circle cx="216" cy="262" r="17" fill="#b9c2d6"/>
+        <circle cx="178" cy="262" r="9" fill="#ffd6e3"/><circle cx="216" cy="262" r="9" fill="#ffd6e3"/>
+        <ellipse cx="197" cy="292" rx="30" ry="27" fill="#cdd6e8"/>
+        <circle cx="186" cy="288" r="4.5" fill="#25304d"/><circle cx="208" cy="288" r="4.5" fill="#25304d"/>
+        <circle cx="197" cy="298" r="4.5" fill="#ff8fb2"/>
+        <g stroke="#8fa0bd" stroke-width="2.4" stroke-linecap="round">
+          <line x1="172" y1="296" x2="152" y2="292"/><line x1="172" y1="302" x2="154" y2="304"/>
+          <line x1="222" y1="296" x2="242" y2="292"/><line x1="222" y1="302" x2="240" y2="304"/>
+        </g>
+      </g>
+      <!-- Coco parrot -->
+      <g class="bob">
+        <path d="M736 300 Q724 330 706 336 Q726 318 728 300 Z" fill="#3d9be9"/>
+        <ellipse cx="744" cy="276" rx="26" ry="34" fill="#2ec4a6"/>
+        <circle cx="744" cy="240" r="21" fill="#2ec4a6"/>
+        <path d="M760 238 Q778 244 762 256 Q756 246 760 238Z" fill="#ffc93c"/>
+        <circle cx="748" cy="236" r="4.5" fill="#25304d"/>
+        <ellipse cx="730" cy="280" rx="13" ry="22" fill="#25a88d" transform="rotate(18 730 280)"/>
+        <path d="M736 218 Q744 202 756 210 Q746 214 744 222Z" fill="#ff6b6b"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- LATEST VIDEOS -->
+  <section id="videos">
+    <div class="sec-head">
+      <h2>🎬 Latest Videos</h2>
+      <p>Tap a video to watch it on YouTube. New learning fun is added again and again!</p>
+      <div class="dots" aria-hidden="true"><span style="background:var(--coral)"></span><span style="background:var(--sun)"></span><span style="background:var(--mint)"></span><span style="background:var(--blue)"></span><span style="background:var(--purple)"></span></div>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter videos">
+      <button class="chip" data-filter="all" aria-pressed="true">🌈 All</button>
+      <button class="chip" data-filter="adventure" aria-pressed="false">🎈 Adventure</button>
+      <button class="chip" data-filter="learning" aria-pressed="false">🔤 Learning</button>
+      <button class="chip" data-filter="songs" aria-pressed="false">🎵 Songs &amp; Dance</button>
+      <button class="chip" data-filter="stories" aria-pressed="false">📖 Stories</button>
+    </div>
+
+    <div class="grid" id="videoGrid"><!-- cards added by script --></div>
+
+    <div class="more-row">
+      <a class="btn btn-red" href="https://www.youtube.com/@Zoozuzoo" target="_blank" rel="noopener">▶ See all videos on YouTube</a>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="learn">
+    <div class="sec-head">
+      <h2>🌟 Learn &amp; Play</h2>
+      <p>Pick a favourite and watch on the ZOOZUZOO YouTube channel.</p>
+      <div class="dots" aria-hidden="true"><span style="background:var(--coral)"></span><span style="background:var(--sun)"></span><span style="background:var(--mint)"></span><span style="background:var(--blue)"></span><span style="background:var(--purple)"></span></div>
+    </div>
+    <div class="cats">
+      <a class="cat" style="background:#ffd6d6" href="https://www.youtube.com/@Zoozuzoo" target="_blank" rel="noopener"><span class="big">Aa</span><span class="name">ABC</span><span class="hint">Letters A to Z</span></a>
+      <a class="cat" style="background:#ffe9b8" href="https://www.youtube.com/@Zoozuzoo" target="_blank" rel="noopener"><span class="big">123</span><span class="name">Counting</span><span class="hint">Numbers &amp; counting</span></a>
+      <a class="cat" style="background:#ffd9ec" href="https://www.youtube.com/@Zoozuzoo" target="_blank" rel="noopener"><span class="big">🎨</span><span class="name">Colours</span><span class="hint">Red, blue, green…</span></a>
+      <a class="cat" style="background:#d3f2e7" href="https://www.youtube.com/@Zoozuzoo" target="_blank" rel="noopener"><span class="big">△○□</span><span class="name">Shapes</span><span class="hint">Circle, square, star</span></a>
+      <a class="cat" style="background:#d9ecff" href="https://www.youtube.com/@Zoozuzoo" target="_blank" rel="noopener"><span class="big">🦁</span><span class="name">Animals</span><span class="hint">Names &amp; sounds</span></a>
+      <a class="cat" style="background:#e7ddff" href="https://www.youtube.com/@Zoozuzoo" target="_blank" rel="noopener"><span class="big">🎵</span><span class="name">Songs</span><span class="hint">Sing &amp; dance</span></a>
+      <a class="cat" style="background:#ffe3c9" href="https://www.youtube.com/@Zoozuzoo" target="_blank" rel="noopener"><span class="big">📖</span><span class="name">Stories</span><span class="hint">Kind little tales</span></a>
+      <a class="cat" style="background:#d8f3c9" href="https://www.youtube.com/@Zoozuzoo" target="_blank" rel="noopener"><span class="big">🎈</span><span class="name">Adventure</span><span class="hint">Explore &amp; discover</span></a>
+    </div>
+  </section>
+
+  <!-- FRIENDS -->
+  <section id="friends">
+    <div class="sec-head">
+      <h2>🐾 Meet Your Friends</h2>
+      <p>Tap a friend to say hello!</p>
+      <div class="dots" aria-hidden="true"><span style="background:var(--coral)"></span><span style="background:var(--sun)"></span><span style="background:var(--mint)"></span><span style="background:var(--blue)"></span><span style="background:var(--purple)"></span></div>
+    </div>
+    <div class="friends" id="friendsGrid"><!-- friends added by script --></div>
+    <p class="tap-hint">👆 Tap, tap, tap — every friend has something to say!</p>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play">
+    <div class="sec-head">
+      <h2>🎈 Pop &amp; Count</h2>
+      <p>A tiny game for little hands. Pop the balloons and count with us!</p>
+    </div>
+    <div class="play-box">
+      <div class="balloons" id="balloons"></div>
+      <div class="count-line" id="countLine" aria-live="polite">Tap a balloon!</div>
+      <p>Pop all 5 balloons. Can you count 1, 2, 3, 4, 5?</p>
+      <button class="btn btn-white" id="resetBalloons" type="button">↻ Play again</button>
+    </div>
+  </section>
+
+  <!-- PARENTS -->
+  <section id="parents">
+    <div class="sec-head">
+      <h2>💛 For Parents</h2>
+      <p>Safe, gentle and made for little learners.</p>
+      <div class="dots" aria-hidden="true"><span style="background:var(--coral)"></span><span style="background:var(--sun)"></span><span style="background:var(--mint)"></span><span style="background:var(--blue)"></span><span style="background:var(--purple)"></span></div>
+    </div>
+    <div class="parents">
+      <div class="panel">
+        <div class="rainbow-bar" aria-hidden="true"></div>
+        <h3>About ZOOZUZOO</h3>
+        <p><strong>ZOOZUZOO — Kids Learn and Grow</strong> is a YouTube channel for children age 1 to 5. Friendly animal friends help little ones learn their first words, letters, numbers, colours and shapes through songs, stories and playful adventures.</p>
+        <p>Every video uses simple English, a soft friendly voice and bright, happy pictures — made to help your child learn, sing and smile.</p>
+        <a class="btn btn-red" href="https://www.youtube.com/@Zoozuzoo" target="_blank" rel="noopener">▶ Visit @Zoozuzoo on YouTube</a>
+      </div>
+      <div class="panel">
+        <h3>Good to know</h3>
+        <ul>
+          <li><span class="tick" style="background:var(--mint)">✓</span><span>Made for kids, age 1 to 5</span></li>
+          <li><span class="tick" style="background:var(--blue)">✓</span><span>Early learning: ABC, counting, colours, shapes &amp; animals</span></li>
+          <li><span class="tick" style="background:var(--purple)">✓</span><span>Kind stories, good manners &amp; happy songs</span></li>
+          <li><span class="tick" style="background:var(--coral)">✓</span><span>Simple English with a soft, gentle voice</span></li>
+          <li><span class="tick" style="background:var(--sun);color:#7a4a00">✓</span><span>Free to watch on YouTube — just tap and play</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2>🌈 Come and learn with us!</h2>
+    <p>Subscribe to ZOOZUZOO on YouTube so your little one never misses a new song, story or adventure.</p>
+    <a class="btn btn-white" href="https://www.youtube.com/@Zoozuzoo" target="_blank" rel="noopener">▶ Subscribe — it's free</a>
+  </div>
+</main>
+
+<footer class="wrap">
+  <div class="flogo"><span style="color:var(--coral)">ZOO</span><span style="color:var(--blue)">ZU</span><span style="color:var(--mint)">ZOO</span></div>
+  <p>Kids Learn and Grow · <a href="https://www.youtube.com/@Zoozuzoo" target="_blank" rel="noopener">youtube.com/@Zoozuzoo</a></p>
+  <p>Made with 💛 for little learners everywhere.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var CHANNEL = "https://www.youtube.com/@Zoozuzoo";
+
+  /* ---------- video artwork (simple friendly scenes) ---------- */
+  function scene(kind){
+    var s = {
+      balloon:'<circle cx="60" cy="42" r="30" fill="#ff6b6b"/><path d="M60 72 l-5 10 h10 Z" fill="#e04f4f"/><path d="M60 82 q-8 14 0 26 q8 10 0 20" fill="none" stroke="#25304d" stroke-width="3"/><circle cx="48" cy="32" r="8" fill="#ffb3b3"/>',
+      bus:'<rect x="18" y="30" width="84" height="52" rx="14" fill="#ffc93c"/><rect x="28" y="40" width="18" height="16" rx="4" fill="#bfe6ff"/><rect x="52" y="40" width="18" height="16" rx="4" fill="#bfe6ff"/><rect x="76" y="40" width="18" height="16" rx="4" fill="#bfe6ff"/><circle cx="38" cy="86" r="11" fill="#25304d"/><circle cx="38" cy="86" r="5" fill="#fff"/><circle cx="84" cy="86" r="11" fill="#25304d"/><circle cx="84" cy="86" r="5" fill="#fff"/><path d="M60 8 l16 18 h-32 Z" fill="#ff6b6b"/>',
+      heart:'<path d="M60 102 C20 72 14 44 32 30 C46 19 60 28 60 42 C60 28 74 19 88 30 C106 44 100 72 60 102Z" fill="#ff6b8a"/><circle cx="42" cy="44" r="7" fill="#ffc2d1"/>',
+      flower:'<g fill="#ff8fb2"><circle cx="60" cy="30" r="16"/><circle cx="34" cy="52" r="16"/><circle cx="86" cy="52" r="16"/><circle cx="44" cy="78" r="16"/><circle cx="76" cy="78" r="16"/></g><circle cx="60" cy="56" r="17" fill="#ffc93c"/><circle cx="54" cy="53" r="3" fill="#25304d"/><circle cx="66" cy="53" r="3" fill="#25304d"/><path d="M53 62 Q60 68 67 62" fill="none" stroke="#25304d" stroke-width="3" stroke-linecap="round"/>',
+      senses:'<circle cx="60" cy="58" r="40" fill="#ffd9a0"/><circle cx="46" cy="50" r="5" fill="#25304d"/><circle cx="74" cy="50" r="5" fill="#25304d"/><path d="M60 56 q6 8 0 12" fill="none" stroke="#e08a4c" stroke-width="4" stroke-linecap="round"/><path d="M46 78 Q60 88 74 78" fill="none" stroke="#25304d" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="68" r="7" fill="#ffb3c7"/><circle cx="86" cy="68" r="7" fill="#ffb3c7"/><path d="M28 30 q32 -22 64 0" fill="none" stroke="#8b6fe8" stroke-width="9" stroke-linecap="round"/>',
+      lion:'<circle cx="60" cy="60" r="44" fill="#f2994a"/><circle cx="60" cy="60" r="31" fill="#ffd9a0"/><circle cx="49" cy="54" r="4.5" fill="#25304d"/><circle cx="71" cy="54" r="4.5" fill="#25304d"/><path d="M54 68 Q60 73 66 68" fill="none" stroke="#25304d" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="60" cy="64" rx="6" ry="4.5" fill="#e07a5f"/>',
+      dance:'<path d="M18 60 h44 M44 38 L64 60 L44 82" fill="none" stroke="#3d9be9" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M102 60 H78 M92 44 L74 60 L92 76" fill="none" stroke="#ff6b6b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,18) scale(.82)"/>',
+      party:'<path d="M60 14 L84 78 H36 Z" fill="#8b6fe8"/><path d="M47 48 h26 M41 64 h38" stroke="#ffc93c" stroke-width="7"/><circle cx="60" cy="14" r="10" fill="#ff6b6b"/><g fill="#2ec4a6"><circle cx="22" cy="34" r="5"/><circle cx="100" cy="30" r="5"/><circle cx="94" cy="92" r="5"/><circle cx="24" cy="94" r="5"/></g><g fill="#ffc93c"><rect x="14" y="58" width="10" height="5" rx="2" transform="rotate(30 19 60)"/><rect x="96" y="56" width="10" height="5" rx="2" transform="rotate(-30 101 58)"/></g>',
+      pond:'<ellipse cx="60" cy="86" rx="46" ry="18" fill="#7cc7f2"/><ellipse cx="60" cy="82" rx="34" ry="12" fill="#a8dcf7"/><path d="M34 66 q10 -20 30 -14 q18 5 14 18 q-22 8 -44 -4Z" fill="#ffffff"/><circle cx="76" cy="52" r="11" fill="#ffffff"/><path d="M85 52 l14 4 l-14 5Z" fill="#ffb703"/><circle cx="78" cy="50" r="3" fill="#25304d"/><path d="M22 44 q8 -16 20 -18 q-2 14 -12 20Z" fill="#58b368"/>',
+      rain:'<g fill="#ffffff"><ellipse cx="60" cy="44" rx="38" ry="24"/><ellipse cx="84" cy="34" rx="26" ry="20"/><ellipse cx="36" cy="34" rx="22" ry="17"/></g><g stroke="#3d9be9" stroke-width="6" stroke-linecap="round"><line x1="34" y1="76" x2="28" y2="92"/><line x1="60" y1="78" x2="54" y2="94"/><line x1="86" y1="76" x2="80" y2="92"/></g><path d="M92 96 a14 14 0 0 1 28 0 Z" fill="#ff6b6b" transform="translate(-22,4)"/>'
+    };
+    return '<svg viewBox="0 0 120 120" aria-hidden="true">' + (s[kind]||s.heart) + '</svg>';
+  }
+
+  var videos = [
+    {t:"Balloon Garden Adventure", d:"Float over the flowers and learn as you fly!", url:"https://youtube.com/shorts/Zea8h1jkqYY", kind:"Short", cat:"adventure", tag:"Adventure", bg:"linear-gradient(135deg,#ffe3ec,#ffd6d6)", art:"balloon", tagBg:"#ffd6d6"},
+    {t:"Shape Tent Bus Adventure", d:"Ride the bus and find circles, squares and triangles.", url:"https://youtube.com/shorts/xBZbUVuB0TY", kind:"Short", cat:"adventure learning", tag:"Shapes", bg:"linear-gradient(135deg,#fff3d6,#ffe9b8)", art:"bus", tagBg:"#ffe9b8"},
+    {t:"Kind Words, Happy Hearts", d:"Please, thank you and sorry — kind words make happy hearts.", url:"https://youtube.com/shorts/iy657zqDgwo", kind:"Short", cat:"learning stories", tag:"Good Manners", bg:"linear-gradient(135deg,#ffe3ec,#ffd9ec)", art:"heart", tagBg:"#ffd9ec"},
+    {t:"Garden Look and Find", d:"Look carefully… can you find everything in the garden?", url:"https://youtube.com/shorts/mHtEQ5_VKtc", kind:"Short", cat:"adventure learning", tag:"Look & Find", bg:"linear-gradient(135deg,#e2f7e9,#d8f3c9)", art:"flower", tagBg:"#d8f3c9"},
+    {t:"Learn Five Senses", d:"See, hear, smell, taste and touch — five super senses!", url:"https://youtube.com/shorts/4YvpB1NO2_c", kind:"Short", cat:"learning", tag:"Learning", bg:"linear-gradient(135deg,#efe9ff,#e7ddff)", art:"senses", tagBg:"#e7ddff"},
+    {t:"Guess the Animal Sound", d:"Roar, moo, quack! Which animal makes that sound?", url:"https://youtube.com/shorts/VhnJdEm8khY", kind:"Short", cat:"learning adventure", tag:"Animals", bg:"linear-gradient(135deg,#fff0dd,#ffe3c9)", art:"lion", tagBg:"#ffe3c9"},
+    {t:"Left and Right Dance", d:"Left, right, left, right — dance along with us!", url:"https://youtube.com/shorts/fS5a98qDmEc", kind:"Short", cat:"songs learning", tag:"Dance", bg:"linear-gradient(135deg,#dff3ff,#d9ecff)", art:"dance", tagBg:"#d9ecff"},
+    {t:"Happy New Year Countdown", d:"Count down together and celebrate the new year!", url:"https://youtube.com/shorts/MWtIp7FD6Fk", kind:"Short", cat:"songs learning", tag:"Counting", bg:"linear-gradient(135deg,#efe9ff,#ffd9ec)", art:"party", tagBg:"#e7ddff"},
+    {t:"Sink or Float? Pond Science", d:"Bobo, Lili & Coco test what sinks and what floats.", url:"https://www.youtube.com/watch?v=ri08BMU5GzE", kind:"Video", cat:"learning stories", tag:"Science", bg:"linear-gradient(135deg,#dff3ff,#d3f2e7)", art:"pond", tagBg:"#d9ecff"},
+    {t:"Bobo's Rainy-Day Rescue", d:"A gentle story of helping a little friend in the rain.", url:"https://www.youtube.com/watch?v=GXcpZDwvprk", kind:"Video", cat:"stories adventure", tag:"Story", bg:"linear-gradient(135deg,#e3ecfa,#dff3ff)", art:"rain", tagBg:"#d9ecff"}
+  ];
+
+  var grid = document.getElementById("videoGrid");
+  videos.forEach(function(v){
+    var a = document.createElement("a");
+    a.className = "vcard"; a.href = v.url; a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("data-cat", v.cat);
+    a.setAttribute("aria-label", "Watch " + v.t + " on YouTube");
+    a.innerHTML =
+      '<div class="thumb" style="background:' + v.bg + '">' +
+        '<span class="kind">' + v.kind + '</span>' + scene(v.art) +
+        '<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 L20 12 L6 21 Z" fill="#ff6b6b"/></svg></span>' +
+      '</div>' +
+      '<div class="vbody"><span class="vtag" style="background:' + v.tagBg + '">' + v.tag + '</span>' +
+      '<h3>' + v.t + '</h3><p>' + v.d + '</p></div>';
+    grid.appendChild(a);
+  });
+
+  /* filters */
+  var chips = document.querySelectorAll(".chip");
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chips.forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+      chip.setAttribute("aria-pressed","true");
+      var f = chip.getAttribute("data-filter");
+      grid.querySelectorAll(".vcard").forEach(function(card){
+        var cats = card.getAttribute("data-cat").split(" ");
+        card.hidden = !(f === "all" || cats.indexOf(f) !== -1);
+      });
+    });
+  });
+
+  /* ---------- friends ---------- */
+  function face(kind){
+    var s = {
+      mouse:'<circle cx="34" cy="34" r="17" fill="#b9c2d6"/><circle cx="86" cy="34" r="17" fill="#b9c2d6"/><circle cx="34" cy="34" r="9" fill="#ffd6e3"/><circle cx="86" cy="34" r="9" fill="#ffd6e3"/><ellipse cx="60" cy="70" rx="36" ry="34" fill="#cdd6e8"/><circle cx="47" cy="64" r="5" fill="#25304d"/><circle cx="73" cy="64" r="5" fill="#25304d"/><circle cx="60" cy="76" r="5" fill="#ff8fb2"/><path d="M50 86 Q60 93 70 86" fill="none" stroke="#25304d" stroke-width="3.5" stroke-linecap="round"/>',
+      bunny:'<ellipse cx="42" cy="30" rx="12" ry="28" fill="#fff" stroke="#e3ecfa" stroke-width="3" transform="rotate(-9 42 30)"/><ellipse cx="78" cy="30" rx="12" ry="28" fill="#fff" stroke="#e3ecfa" stroke-width="3" transform="rotate(9 78 30)"/><ellipse cx="42" cy="33" rx="5.5" ry="19" fill="#ffb3c7" transform="rotate(-9 42 33)"/><ellipse cx="78" cy="33" rx="5.5" ry="19" fill="#ffb3c7" transform="rotate(9 78 33)"/><circle cx="60" cy="76" r="34" fill="#fff" stroke="#e3ecfa" stroke-width="3"/><circle cx="48" cy="70" r="5" fill="#25304d"/><circle cx="72" cy="70" r="5" fill="#25304d"/><ellipse cx="60" cy="80" rx="5" ry="4" fill="#ff8fb2"/><circle cx="38" cy="82" r="7" fill="#ffd6e3"/><circle cx="82" cy="82" r="7" fill="#ffd6e3"/>',
+      elephant:'<ellipse cx="30" cy="62" rx="17" ry="26" fill="#7f9fd9"/><ellipse cx="90" cy="62" rx="17" ry="26" fill="#7f9fd9"/><circle cx="60" cy="58" r="36" fill="#9db8e8"/><path d="M60 72 Q54 94 64 106" fill="none" stroke="#9db8e8" stroke-width="17" stroke-linecap="round"/><circle cx="45" cy="52" r="5" fill="#25304d"/><circle cx="75" cy="52" r="5" fill="#25304d"/><circle cx="36" cy="68" r="7" fill="#ffb3c7" opacity=".85"/><circle cx="84" cy="68" r="7" fill="#ffb3c7" opacity=".85"/>',
+      lion:'<circle cx="60" cy="60" r="48" fill="#f2994a"/><circle cx="60" cy="60" r="34" fill="#ffd9a0"/><circle cx="47" cy="54" r="5" fill="#25304d"/><circle cx="73" cy="54" r="5" fill="#25304d"/><ellipse cx="60" cy="66" rx="7" ry="5" fill="#e07a5f"/><path d="M50 78 Q60 85 70 78" fill="none" stroke="#25304d" stroke-width="3.5" stroke-linecap="round"/><circle cx="38" cy="70" r="7" fill="#ffb3c7"/><circle cx="82" cy="70" r="7" fill="#ffb3c7"/>',
+      parrot:'<path d="M46 22 Q56 4 72 12 Q58 16 56 28Z" fill="#ff6b6b"/><circle cx="60" cy="58" r="36" fill="#2ec4a6"/><ellipse cx="60" cy="82" rx="20" ry="24" fill="#b8f0e2"/><path d="M74 52 Q96 60 76 76 Q68 62 74 52Z" fill="#ffc93c"/><circle cx="52" cy="50" r="5.5" fill="#25304d"/><circle cx="34" cy="66" r="7" fill="#ffb3c7" opacity=".8"/>'
+    };
+    return '<svg viewBox="0 0 120 120" aria-hidden="true">' + s[kind] + '</svg>';
+  }
+
+  var friends = [
+    {name:"Chintu", who:"the little mouse 🐭", art:"mouse", hello:"Hi! I'm Chintu. Squeak, squeak — let's learn together!"},
+    {name:"Momo", who:"the happy bunny 🐰", art:"bunny", hello:"Hello! I'm Momo. Hop, hop — time to sing and play!"},
+    {name:"Bobo", who:"the kind elephant 🐘", art:"elephant", hello:"Hello, friend! I'm Bobo. I love helping and exploring."},
+    {name:"Lili", who:"the brave lion 🦁", art:"lion", hello:"Roar! I'm Lili. Let's be brave and learn new things!"},
+    {name:"Coco", who:"the clever parrot 🦜", art:"parrot", hello:"Squawk! I'm Coco. Say it with me — A, B, C!"}
+  ];
+  var fgrid = document.getElementById("friendsGrid");
+  friends.forEach(function(f){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "friend";
+    b.setAttribute("aria-label", "Say hello to " + f.name + " " + f.who);
+    b.innerHTML = face(f.art) + '<h3>' + f.name + '</h3><div class="who">' + f.who + '</div>' +
+      '<p class="hello">Tap to say hello 👋</p>';
+    b.addEventListener("click", function(){
+      b.querySelector(".hello").textContent = f.hello;
+      b.classList.remove("wiggle"); void b.offsetWidth; b.classList.add("wiggle");
+    });
+    fgrid.appendChild(b);
+  });
+
+  /* ---------- pop & count ---------- */
+  var colours = ["#ff6b6b","#ffc93c","#2ec4a6","#3d9be9","#8b6fe8"];
+  var words = ["One! 1 🎈","Two! 2 🎈🎈","Three! 3 🎈🎈🎈","Four! 4 🎈🎈🎈🎈","Five! 5 🌟 You did it!"];
+  var box = document.getElementById("balloons");
+  var line = document.getElementById("countLine");
+  var popped = 0;
+  function buildBalloons(){
+    box.innerHTML = ""; popped = 0;
+    line.textContent = "Tap a balloon!";
+    colours.forEach(function(c, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "balloon";
+      b.setAttribute("aria-label", "Pop balloon " + (i+1));
+      b.innerHTML = '<svg viewBox="0 0 62 104" aria-hidden="true">' +
+        '<ellipse cx="31" cy="34" rx="27" ry="32" fill="' + c + '"/>' +
+        '<ellipse cx="21" cy="22" rx="8" ry="12" fill="rgba(255,255,255,.45)"/>' +
+        '<path d="M31 66 l-5 8 h10 Z" fill="' + c + '"/>' +
+        '<path d="M31 74 q-7 12 0 22" fill="none" stroke="#8fa0bd" stroke-width="2.5"/></svg>';
+      b.addEventListener("click", function(){
+        if (b.classList.contains("popped")) return;
+        b.classList.add("popped");
+        line.textContent = words[popped];
+        popped++;
+      });
+      box.appendChild(b);
+    });
+  }
+  buildBalloons();
+  document.getElementById("resetBalloons").addEventListener("click", buildBalloons);
+})();
+</script>
+</body>
+</html>
